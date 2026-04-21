@@ -7,6 +7,24 @@ __pycache__/
 .vscode/
 .env
 
+# twscrape pool secrets + local state (rules inside secrets/.gitignore allow .example files)
+secrets/
+data/twscrape_*.db
+data/twscrape_*.db-journal
+data/twscrape_*.db-wal
+data/twscrape_*.db-shm
+# leftover from twscrape's default db_file path when a script is run from cwd
+accounts.db
+accounts.db-journal
+accounts.db-wal
+accounts.db-shm
+# research/test scratch
+/tmp/smoke_*.py
+/tmp/live_pipeline_*.py
+/tmp/proxy_health_probe.py
+/tmp/parse_accounts.py
+/tmp/twscrape_poc.py
+
 # Playground notebooks
 *Playground.ipynb
 

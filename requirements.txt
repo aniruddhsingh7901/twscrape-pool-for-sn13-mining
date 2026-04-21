@@ -5,6 +5,7 @@ bittensor==9.9.0
 jupyter==1.0.0
 numpy==2.0.1
 pydantic==2.10.6
+pydantic-settings==2.6.1
 python-dotenv==1.0.0
 pytz==2023.3.post1
 rich==13.7.0
@@ -26,3 +27,15 @@ langcodes==3.5.0
 prometheus-fastapi-instrumentator==7.1.0
 prometheus_client==0.22.1
 substrate-interface==1.7.11
+
+# --- twscrape pool: speed + stealth upgrades (research-driven) ----------
+# curl_cffi: TLS/HTTP-2 fingerprint impersonation of Chrome 136 — fixes the
+# JA3 leak that makes httpx identifiable as Python to X's anti-bot stack.
+curl_cffi>=0.7.4
+# orjson: 4-5x faster JSON parsing/serialization on Twitter GraphQL payloads
+orjson>=3.10
+# uvloop: drop-in asyncio replacement, 20-40% throughput win at >500 concurrency
+uvloop>=0.21
+# rbloom: Rust-backed Bloom filter for tweet dedup; 10M items in ~18MB
+# (set()-based costs ~400MB). Drop-in `in`/`add` API.
+rbloom>=1.5
